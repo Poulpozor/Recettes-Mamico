@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les recettes de Mamico</title>
+<meta name="claude:search" content="Un carnet de recettes de famille à consulter sur téléphone : les fiches manuscrites et tapées à la machine scannées, classées en entrées, plats, desserts et un fourre-tout de pâtes, confitures et liqueurs. On cherche une recette par son nom, on l'ouvre en grand pour lire l'écriture, on garde ses favorites. S'ouvre sur une couverture crème couverte de petits dessins d'ustensiles de cuisine, avec le titre dans un grand ovale terre cuite.">
+<meta name="theme-color" content="#a8492b">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Recettes Mamico">
+<meta name="application-name" content="Les recettes de Mamico">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e6,#231a15);--card:light-dark(#fffaf1,#2f241d);--ink:light-dark(#4a3329,#f1e4d6);--soft:light-dark(#8a6f60,#c4ab98);--acc:light-dark(#a8492b,#e38d6c);--line:light-dark(#e6d6c0,#4a3a2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lora,Georgia,serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#accueil{position:fixed;inset:0;z-index:30;background:#fff3e5;display:grid;place-items:center;padding:16px 16px 24px;overflow:hidden;cursor:pointer}
+#accueil .cvw{position:relative;display:grid}
+#accueil .fond{position:absolute;width:359.66%;max-width:none;height:auto;left:-129.79%;top:-92.13%;z-index:-1;pointer-events:none}
+#accueil figure{isolation:isolate}
+#accueil.off{display:none}
+#accueil figure{margin:0;display:grid;justify-items:center;position:relative}
+#accueil .cv{display:block;max-width:min(100%,500px);max-height:calc(100dvh - 230px);width:auto;height:auto;}
+#accueil .ph{width:clamp(130px,36vw,170px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;margin-top:calc(clamp(130px,36vw,170px) / -2);position:relative;border:5px solid #fbf3e6;box-shadow:0 0 0 3px #a8492b,0 6px 20px rgb(80 30 10/.35)}
+#ouvrir{margin-top:18px;height:52px;padding:0 30px;border:0;border-radius:999px;background:#a8492b;color:#fbf3e6;font-size:18px;cursor:pointer;box-shadow:0 0 0 3px #fbf3e6,0 0 0 4.5px #a8492b}
+#ouvrir:hover{background:#8f3c22}
+#accueil small{margin-top:10px;color:#a8492b;font-style:italic;background:#fbf3e6;padding:2px 10px;border-radius:999px}
+</style>
+<section id="accueil" aria-label="Accueil">
+  <figure>
+    <div class="cvw"><img class="fond" src="photos/accueil_fond.jpg" width="2300" height="2600" alt=""><img class="cv" src="photos/home.jpg" width="1279" height="1829" alt="Couverture : Les recettes de Mamico, titre dans un ovale terre cuite entouré de dessins d'ustensiles de cuisine"></div>
+    <img class="ph" src="photos/mamico.jpg" width="600" height="600" alt="Mamico lève son verre">
+    <button id="ouvrir">Voir les recettes</button>
+    <small>Touchez n'importe où pour entrer</small>
+  </figure>
+</section>
+
+<style>
+header{text-align:center;background:#fbf3e6 url(photos/motif.jpg) center/auto 150px repeat;padding:26px 16px}
+header .oval{display:inline-block;background:#a8492b;color:#fbf3e6;border-radius:50%/50%;padding:22px 44px;box-shadow:0 0 0 3px #fbf3e6,0 0 0 4.5px #a8492b}
+h1{font-weight:400;font-size:clamp(26px,7vw,36px);line-height:1.05;margin:0}
+h1 b{display:block;font-weight:600;font-size:1.35em}
+header .sub{color:#f1d9c9;font-size:14px}
+.sub{color:var(--soft);font-style:italic;margin:0}
+.sprig{display:block;margin:10px auto 0;width:150px;height:18px;color:var(--acc)}
+</style>
+<header id="top"><div class="oval">
+  <h1>Les recettes de <b>Mamico</b></h1>
+  <p class="sub" id="count">122 recettes</p></div>
+  <svg class="sprig" hidden viewBox="0 0 150 18" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M8 9C40 3 110 15 142 9"/><path d="M35 7c4-6 11-6 14-4-4 5-10 6-14 4zM62 10c4 6 11 6 14 4-4-5-10-6-14-4zM88 9c4-6 11-6 14-4-4 5-10 6-14 4zM112 11c4 6 11 6 14 4-4-5-10-6-14-4z"/><circle cx="5" cy="9" r="1.6" fill="currentColor"/><circle cx="145" cy="9" r="1.6" fill="currentColor"/></svg>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:48px}
+.search input{flex:1;border:0;background:none;font-size:16px;outline:0}
+.search svg{color:var(--soft);flex:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+</style>
+<div class="bar"><div class="wrap">
+  <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Chercher une recette…" autocomplete="off" aria-label="Chercher une recette"></label>
+  <nav class="tabs" id="tabs" aria-label="Catégories"></nav>
+</div></div>
+
+<style>
+main{padding:8px 0 60px}
+.cat{display:flex;align-items:center;gap:12px;margin:26px 0 6px;color:var(--acc)}
+.cat svg{width:44px;height:44px;flex:none}
+.cat h2{font-weight:400;font-size:26px;margin:0;line-height:1.1}
+.cat span{color:var(--soft);font-size:14px;font-style:italic;margin-inline-start:auto}
+ul.list{list-style:none;margin:0;padding:0}
+.list a{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px dashed var(--line);text-decoration:none;color:inherit;min-height:56px}
+.list a:hover{background:var(--card)}
+.list .t{font-size:17px;line-height:1.3}
+.list .s{display:block;font-size:13.5px;color:var(--soft);font-style:italic}
+.list .fav{margin-inline-start:auto;color:var(--acc);flex:none}
+.empty{color:var(--soft);font-style:italic;text-align:center;padding:40px 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:20px}
+.gal img{width:100%;border-radius:6px;display:block;cursor:zoom-in;background:var(--card)}
+</style>
+<main class="wrap" id="home"></main>
+
+<style>
+#rv{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
+#rv.on{display:block}
+.rtop{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.rtop .wrap{display:flex;align-items:center;gap:6px;height:58px}
+.ib{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:50%;cursor:pointer;color:var(--acc);flex:none}
+.ib:hover{background:var(--card)}
+.rtop .lab{flex:1;text-align:center;font-size:14px;color:var(--soft);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhead{text-align:center;padding:22px 0 6px}
+.rhead h2{font-weight:400;color:var(--acc);font-size:clamp(26px,6.5vw,36px);line-height:1.1;margin:0}
+.rhead p{margin:6px 0 0;color:var(--soft);font-style:italic}
+.scans{display:grid;gap:14px;padding:16px 0}
+.scans img{width:100%;display:block;background:#fff;border-radius:4px;box-shadow:0 1px 6px rgb(0 0 0/.12);cursor:zoom-in}
+.hint{text-align:center;color:var(--soft);font-size:13.5px;margin:0}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:10px 0 4px}
+.pill{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pill[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 0 50px}
+.nav button{min-height:56px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;padding:8px 14px;text-align:start}
+.nav button:last-child{text-align:end}
+.nav small{display:block;color:var(--soft);font-size:13px}
+.nav button:disabled{visibility:hidden}
+</style>
+<section id="rv" aria-modal="true" role="dialog" aria-label="Recette">
+  <div class="rtop"><div class="wrap">
+    <button class="ib" id="back" aria-label="Retour"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="lab" id="rcat"></div>
+    <button class="ib" id="favb" aria-label="Favori"></button>
+  </div></div>
+  <div class="wrap">
+    <div class="rhead"><h2 id="rt"></h2><p id="rs"></p></div>
+    <div class="tools"><button class="pill" id="wake" aria-pressed="false" hidden>☀︎ Garder l'écran allumé</button></div>
+    <div class="scans" id="scans"></div>
+    <p class="hint">Touchez une fiche pour l'agrandir.</p>
+    <div class="nav"><button id="prev"></button><button id="next"></button></div>
+  </div>
+</section>
+
+<style>
+#zv{position:fixed;inset:0;z-index:40;background:#111;display:none;overflow:auto;touch-action:pan-x pan-y pinch-zoom}
+#zv.on{display:grid;place-items:center}
+#zv.big{place-items:start}
+#zv img{display:block;width:100%;height:auto;margin:auto;background:#fff;transition:width .2s}
+#zv.big img{width:240%;max-width:none}
+#zx{position:fixed;top:10px;right:10px;z-index:41;width:48px;height:48px;border-radius:50%;border:0;background:rgb(0 0 0/.6);color:#fff;font-size:26px;cursor:pointer;display:none}
+#zv.on+#zx{display:block}
+#zt{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:41;color:#fff;background:rgb(0 0 0/.6);padding:6px 14px;border-radius:999px;font-size:13.5px;display:none;white-space:nowrap}
+#zv.on~#zt{display:block}
+</style>
+<div id="zv"><img id="zi" alt=""></div><button id="zx" aria-label="Fermer">×</button><div id="zt">Touchez pour zoomer · glissez pour lire</div>
+
+<script>
+{
+const ART={
+ 0:'<path d="M6 24h36M7 24c1 9 8 13 17 13s16-4 17-13M18 37l-1 4h14l-1-4"/><path d="M14 23c-2-6 0-10 4-11 1 5 0 8-4 11zM22 22c-1-7 2-11 5-12 1 6-1 9-5 12zM30 23c0-6 4-9 7-9-1 6-3 8-7 9z"/>',
+ 1:'<path d="M9 22h30M10 22v12c0 3 2 5 5 5h18c3 0 5-2 5-5V22M7 26c-2 0-3 1-3 2s1 2 3 2M41 26c2 0 3 1 3 2s-1 2-3 2M10 21c3-4 25-4 28 0M22 17h4"/><path d="M18 13c-2-2 2-4 0-7M24 13c-2-2 2-4 0-7M30 13c-2-2 2-4 0-7"/>',
+ 2:'<path d="M11 22v12h26V22M11 22c0-3 26-3 26 0M11 22c2 3 4-1 6 2s4-1 7 1 4-1 6 1 4-1 7-3M11 28h26M6 36h36"/><circle cx="24" cy="15" r="2.4" fill="currentColor"/><path d="M25 12c1-3 3-4 5-4"/>',
+ 3:'<path d="M7 20h12v18H7zM6 17c1-3 13-3 14 0M23 24h10v14H23zM22 21c1-3 11-3 12 0M38 38V22c0-3 3-4 3-7v-5h-3v5c0 3-3 4-3 7v16z"/><path d="M9 27h8v5H9z"/>',
+};
+const ico=(c,sz)=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ART[c]}</svg>`;
+const star=on=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').toLowerCase();
+const $=id=>document.getElementById(id);
+let D=null, tab='all', favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem('mamico-favs')||'[]'))}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('mamico-favs',JSON.stringify([...favs]))}catch(e){}};
+
+function tabs(){
+  const t=[['all','Toutes'],...D.cats.map((c,i)=>[String(i),c]),['fav','Favoris']];
+  $('tabs').innerHTML=t.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===tab}">${esc(l)}</button>`).join('');
+}
+function row(r){
+  return `<li><a href="#r-${r.id}"><span><span class="t">${esc(r.t)}</span>${r.s?`<span class="s">${esc(r.s)}</span>`:''}</span>${favs.has(r.id)?`<span class="fav">${star(1)}</span>`:''}</a></li>`;
+}
+function home(){
+  const q=norm($('q').value.trim());
+  let rs=D.recipes;
+  if(q) rs=rs.filter(r=>norm(r.t+' '+r.s).includes(q));
+  else if(tab==='fav') rs=rs.filter(r=>favs.has(r.id));
+  else if(tab!=='all') rs=rs.filter(r=>r.c==+tab);
+  if(!rs.length){$('home').innerHTML=`<p class="empty">${q?'Aucune recette ne correspond.':'Touchez l’étoile d’une recette pour la retrouver ici.'}</p>`;return}
+  const groups=D.cats.map((c,i)=>[i,rs.filter(r=>r.c===i)]).filter(g=>g[1].length);
+  $('home').innerHTML=groups.map(([i,l])=>`<div class="cat">${ico(i)}<h2>${esc(D.cats[i])}</h2><span>${l.length} recette${l.length>1?'s':''}</span></div><ul class="list">${l.map(row).join('')}</ul>`).join('');
+}
+let cur=null, wl=null;
+function seq(){return D.recipes.filter(r=>r.c===cur.c)}
+function openR(id){
+  const r=D.recipes.find(x=>x.id===id); if(!r) return;
+  cur=r;
+  $('rcat').textContent=D.cats[r.c];
+  $('rt').textContent=r.t; $('rs').textContent=r.s||'';
+  $('scans').innerHTML=r.img.map(([f,w,h],i)=>`<img src="${f}" width="${w}" height="${h}" alt="Fiche manuscrite : ${esc(r.t)}${r.img.length>1?' – partie '+(i+1):''}" data-z="${f}">`).join('');
+  $('favb').innerHTML=star(favs.has(r.id)); $('favb').setAttribute('aria-pressed',favs.has(r.id));
+  const s=seq(), k=s.indexOf(r), p=s[k-1], n=s[k+1];
+  $('prev').disabled=!p; $('next').disabled=!n;
+  $('prev').innerHTML=p?`<small>‹ Précédente</small>${esc(p.t)}`:''; $('prev').dataset.id=p?p.id:'';
+  $('next').innerHTML=n?`<small>Suivante ›</small>${esc(n.t)}`:''; $('next').dataset.id=n?n.id:'';
+  $('rv').classList.add('on'); $('rv').scrollTop=0; document.body.style.overflow='hidden';
+}
+function closeR(){ $('rv').classList.remove('on'); document.body.style.overflow=''; cur=null; home(); }
+function showHome(on){ $('accueil').classList.toggle('off',!on); document.body.style.overflow=on?'hidden':''; }
+function route(){
+  showHome(!location.hash);
+  const m=location.hash.match(/^#r-(\d+)$/);
+  if(m) openR(+m[1]);
+  else { if(cur) closeR();  }
+}
+function zoom(src){ $('zi').src=src; $('zv').classList.remove('big'); $('zv').classList.add('on'); }
+function unzoom(){ $('zv').classList.remove('on'); }
+
+document.addEventListener('click',e=>{
+  const z=e.target.closest('[data-z]'); if(z){zoom(z.dataset.z);return}
+  const b=e.target.closest('#tabs button'); if(b){tab=b.dataset.k; $('q').value=''; tabs(); home(); window.scrollTo({top:$('home').offsetTop-140});}
+});
+$('q').addEventListener('input',home);
+$('ouvrir').addEventListener('click',()=>{location.hash='recettes'; showHome(false); window.scrollTo(0,0);});
+$('accueil').addEventListener('click',e=>{ if(e.target.id!=='ouvrir') $('ouvrir').click(); });
+$('back').addEventListener('click',()=>{ history.replaceState(null,'','#recettes'); closeR(); });
+$('prev').addEventListener('click',e=>{const id=e.currentTarget.dataset.id; if(id!=='') history.replaceState(null,'','#r-'+id), openR(+id)});
+$('next').addEventListener('click',e=>{const id=e.currentTarget.dataset.id; if(id!=='') history.replaceState(null,'','#r-'+id), openR(+id)});
+$('favb').addEventListener('click',()=>{ if(!cur)return; favs.has(cur.id)?favs.delete(cur.id):favs.add(cur.id); saveFavs(); $('favb').innerHTML=star(favs.has(cur.id)); $('favb').setAttribute('aria-pressed',favs.has(cur.id)); });
+$('zv').addEventListener('click',e=>{ if(e.target.id==='zi') $('zv').classList.toggle('big'); else unzoom(); });
+$('zx').addEventListener('click',unzoom);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('zv').classList.contains('on')) unzoom(); else if(cur) $('back').click(); } if(cur&&!$('zv').classList.contains('on')){ if(e.key==='ArrowLeft')$('prev').click(); if(e.key==='ArrowRight')$('next').click(); } });
+if('wakeLock' in navigator){
+  $('wake').hidden=false;
+  $('wake').addEventListener('click',async()=>{
+    try{
+      if(wl){await wl.release(); wl=null;}
+      else { wl=await navigator.wakeLock.request('screen'); wl.addEventListener('release',()=>{wl=null; $('wake').setAttribute('aria-pressed','false')}); }
+      $('wake').setAttribute('aria-pressed',!!wl);
+    }catch(err){ $('wake').hidden=true; }
+  });
+}
+window.addEventListener('hashchange',route);
+
+fetch('data.json').then(r=>r.json()).then(d=>{
+  D=d;
+  $('count').textContent=`${d.recipes.length} recettes`;
+  tabs(); home(); route();
+}).catch(()=>{ $('home').innerHTML='<p class="empty">Impossible de charger les recettes. Rechargez la page.</p>'; });
+}
+
+try{ if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
+</script>
+</body>
+</html>
